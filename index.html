@@ -1,520 +1,116 @@
-<!doctype html>
-<html lang="ja">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>08RA SPICE LAB｜高松のスパイスラボ</title>
-<meta name="description" content="高松・鶴市町のスパイス料理とデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。2027年3月頃オープン予定。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="08RA SPICE LAB｜高松のスパイスラボ">
-<meta property="og:description" content="高松・鶴市町のスパイス料理とデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。">
-<meta property="og:url" content="https://08raspicelab.github.io/">
-<meta property="og:image" content="https://08raspicelab.github.io/img/counter_done.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://08raspicelab.github.io/">
-<!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FM53J79D2Y"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FM53J79D2Y');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --tile:#F3F1EB; --paper:#FBFAF7; --ink:#1C1C1B; --steel:#6A6862; --line:#D8D4CA;
-  --gold:#C08A1E; --gold-soft:#F2E3BF; --olive:#66743A; --olive-soft:#E3E8D2; --sea:#24506A; --sea-deep:#183A4E;
-  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--tile);color:var(--ink);font-family:var(--round);font-weight:500;line-height:1.85;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-.mono{font-family:var(--mono);letter-spacing:.08em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-
-/* 白タイルの目地 */
-.tilebg{background-color:var(--tile);background-image:
-  linear-gradient(var(--line) 1px,transparent 1px),
-  linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:56px 28px;background-position:-1px -1px}
-
-/* top bar */
-.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-  padding:14px 22px;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
-.bar.solid{background:rgba(251,250,247,.92);color:var(--ink);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
-.bar .brand{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.18em;text-decoration:none}
-.bar nav{display:flex;gap:22px;font-size:14px}
-.bar nav a{text-decoration:none;opacity:.9}
-.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
-.ig{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:13px;text-decoration:none;font-weight:700}
-@media (max-width:760px){.bar nav{display:none}}
-.bar .right{display:flex;align-items:center;gap:10px}
-.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden}
-.lang button{font:inherit;font-size:12px;font-weight:700;color:inherit;background:transparent;border:0;padding:5px 10px;cursor:pointer;opacity:.75}
-.lang button[aria-pressed="true"]{background:currentColor;opacity:1}
-.lang button[aria-pressed="true"]{color:#1c1c1b;background:#fff}
-.bar.solid .lang button[aria-pressed="true"]{color:#fff;background:var(--ink)}
-@media (max-width:600px){.bar .ig{display:none}.bar{padding:12px 16px}.bar .brand{font-size:12px;letter-spacing:.12em}}
-html,body{overflow-x:hidden}
-html[lang="ko"] body{font-family:"Noto Sans KR",var(--round)}
-html[lang="ko"] .hero h1{font-family:"Noto Sans KR",sans-serif;font-weight:900}
-html[lang="en"] .hero h1{letter-spacing:0}
-
-/* HERO */
-.hero{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
-.hero .photo{position:absolute;inset:-4%;background:url(img/counter_done.jpg) center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate;filter:saturate(.85)}
-@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
-.hero::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(20,20,19,.55) 0%,rgba(20,20,19,.15) 35%,rgba(20,20,19,.75) 100%)}
-#spice{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero .inner{position:relative;z-index:2;padding:0 22px 9vh;max-width:1120px;margin:0 auto;width:100%}
-.lab-id{display:inline-flex;gap:14px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.22em;opacity:.9}
-.lab-id .dot{width:9px;height:9px;border-radius:50%;background:#7CD38A;box-shadow:0 0 0 0 rgba(124,211,138,.7);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,211,138,.7)}70%{box-shadow:0 0 0 12px rgba(124,211,138,0)}100%{box-shadow:0 0 0 0 rgba(124,211,138,0)}}
-.hero h1{font-weight:900;font-size:clamp(34px,6.8vw,82px);line-height:1.3;margin:18px 0 14px;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes up{to{opacity:1;transform:none}}
-.hero .sub{font-size:clamp(15px,2vw,19px);opacity:0;animation:fade 1s 1.6s forwards}
-@keyframes fade{to{opacity:.95}}
-.hero .stamp{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade 1s 2s forwards}
-.chip{font-family:var(--mono);font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:6px 12px;background:rgba(0,0,0,.25)}
-.chip.gold{border-color:var(--gold);background:var(--gold);color:#1c1c1b;font-weight:600}
-.scroll-cue{position:absolute;right:26px;bottom:28px;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.3em;writing-mode:vertical-rl;opacity:.8}
-.scroll-cue::after{content:"";display:block;width:1px;height:56px;margin:10px auto 0;background:#fff;animation:drip 2s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* ticker */
-.ticker{background:var(--ink);color:var(--tile);overflow:hidden;white-space:nowrap;border-block:1px solid #000}
-.ticker .run{display:inline-block;padding:14px 0;animation:run 32s linear infinite;font-family:var(--mono);font-size:13px;letter-spacing:.2em}
-.ticker .run span{margin:0 26px}
-.ticker .run b{color:var(--gold);font-weight:600}
-@keyframes run{to{transform:translateX(-50%)}}
-
-/* sections */
-section{padding:110px 0}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--steel);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
-h2{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.35;margin:14px 0 22px}
-.lead{font-size:17px;max-width:36em;color:#2d2d2b}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-.rv.on{opacity:1;transform:none}
-.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
-
-/* about */
-.about{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
-@media (max-width:860px){.about{grid-template-columns:1fr}}
-.gauge{margin:0;display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;max-width:460px}
-.flask{width:100%;max-width:200px;margin:0 auto;display:block}
-.gauge .g-title{font-size:12px;letter-spacing:.26em;color:var(--steel);margin-bottom:8px}
-.stages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
-.stages .st{font-size:14px;color:#8a877f;padding-left:18px;position:relative;line-height:1.5}
-.stages .st::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:1.5px solid #b8b4aa}
-.stages .st.done{color:#3a3936}.stages .st.done::before{background:#9C6C10;border-color:#9C6C10}
-.stages .st.now{color:var(--ink);font-weight:700}.stages .st.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
-.stages .grp{border-left:2px solid var(--line);margin-left:3px;padding:4px 0 4px 10px;display:flex;flex-direction:column;gap:6px}
-.stages .grp ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
-.stages .grp-t{font-size:11px;letter-spacing:.14em;color:var(--steel);font-weight:700}
-.g-note{margin:12px 0 0;font-size:13px;color:var(--steel);line-height:1.7}
-@media (max-width:860px){.gauge{grid-template-columns:150px 1fr;gap:16px;max-width:none}.flask{max-width:150px}}
-.flask .liq{animation:slosh 4s ease-in-out infinite}
-@keyframes slosh{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
-.flask .bub{animation:bub 3.2s ease-in infinite;opacity:0}
-.flask .bub:nth-child(2){animation-delay:.9s}.flask .bub:nth-child(3){animation-delay:1.7s}.flask .bub:nth-child(4){animation-delay:2.4s}
-@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
-@media (max-width:860px){.specs{grid-template-columns:1fr}}
-.spec{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:22px 22px 24px;position:relative;transition:transform .35s,box-shadow .35s}
-.spec:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:8px 10px 0 var(--ink)}
-.spec .no{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--steel);display:flex;justify-content:space-between}
-.spec h3{font-size:22px;margin:10px 0 6px;font-weight:900}
-.spec p{margin:0;font-size:15px;color:#3a3936}
-.spec p.dish{font-weight:700;color:var(--gold);font-size:16px;margin:-2px 0 8px;letter-spacing:.04em}
-.spec .tag{position:absolute;top:-12px;right:18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:3px 10px;border-radius:999px;color:#fff}
-.t-gold{background:var(--gold)}.t-olive{background:var(--olive)}.t-sea{background:var(--sea)}
-
-/* kagawa */
-.kagawa{background:var(--sea);color:#F2F5F6;position:relative;overflow:hidden;padding:120px 0 150px}
-.kagawa .eyebrow{color:#B9D0DC}
-.kagawa .lead{color:#E3ECF0}
-.waves{position:absolute;left:0;right:0;bottom:0;height:120px}
-.waves path{animation:wave 9s ease-in-out infinite alternate}
-.waves path:nth-child(2){animation-duration:12s}
-@keyframes wave{to{transform:translateX(-120px)}}
-.olive{position:absolute;right:6%;top:70px;width:min(260px,34vw);opacity:.95;animation:sway 6s ease-in-out infinite;transform-origin:20% 90%}
-@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
-.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.facts span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px}
-
-/* trials */
-.trials{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
-@media (max-width:860px){.trials{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.trials{grid-template-columns:1fr}}
-.card{background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
-.card .ph{aspect-ratio:4/5;overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
-.card:hover .ph img{transform:scale(1.06)}
-.card .tx{padding:16px 18px 20px}
-.card .tx .mono{font-size:11px;color:var(--gold);font-weight:600}
-.card .tx h3{margin:4px 0 0;font-size:18px;font-weight:700;line-height:1.5}
-.btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:var(--ink);color:var(--tile);border-radius:999px;padding:14px 26px;text-decoration:none;font-weight:700;transition:gap .3s,background .3s}
-.btn:hover{gap:16px;background:#000}
-
-/* timeline */
-.timeline{position:relative;margin-top:50px;display:grid;gap:56px}
-.timeline::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--line)}
-.timeline .prog{position:absolute;left:18px;top:0;width:2px;background:var(--gold);height:0;transition:height .2s linear}
-.step{display:grid;grid-template-columns:40px 1fr 1fr;gap:26px;align-items:center}
-@media (max-width:760px){.step{grid-template-columns:40px 1fr}.step .ph{grid-column:2}}
-.step .pin{width:38px;height:38px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:600;position:relative;z-index:1}
-.step .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
-.step .ph img{width:100%;height:100%;object-fit:cover}
-.step h3{margin:0 0 6px;font-size:21px;font-weight:900}
-.step p{margin:0;color:#3a3936}
-
-/* reserve + data */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
-.panel{background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;padding:30px}
-.panel h3{margin:0 0 10px;font-size:22px;font-weight:900}
-.data{width:100%;border-collapse:collapse;font-size:15px}
-.data th{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--steel);text-align:left;font-weight:500;padding:11px 12px 11px 0;vertical-align:top;width:7.5em;border-bottom:1px dashed var(--line)}
-.data td{padding:10px 0;border-bottom:1px dashed var(--line)}
-.note{font-size:13px;color:var(--steel)}
-
-/* hero label (Le Labo style) */
-.label{position:absolute;z-index:2;right:6vw;top:18vh;background:#FBFAF7;color:var(--ink);width:210px;padding:14px 16px 16px;border-radius:4px;transform:rotate(4deg);box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:0;animation:drop 1s 2.3s cubic-bezier(.2,.8,.2,1) forwards}
-.label b{display:block;font-family:var(--round);font-size:20px;letter-spacing:.02em;margin:6px 0 8px;font-weight:900}
-.label .row{display:flex;justify-content:space-between;border-top:1px dashed #bbb;padding-top:5px;margin-top:5px}
-@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(-6deg)}to{opacity:1;transform:rotate(4deg)}}
-@media (max-width:760px){.label{display:none}}
-
-/* journal */
-.journal{background:var(--paper);padding-bottom:90px}
-.jscroll{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px max(20px,calc((100vw - 1120px)/2 + 20px)) 20px;scrollbar-width:thin}
-.jcard{flex:0 0 250px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .35s,box-shadow .35s;text-decoration:none}
-.jcard:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 16px 30px rgba(0,0,0,.12)}
-.jcard .ph{aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
-.jcard .ph img{width:100%;height:100%;object-fit:cover}
-.jcard .tx{padding:12px 14px 16px}
-.jcard .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;display:flex;justify-content:space-between;color:var(--steel)}
-.jcard .series{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:#fff;border-radius:999px;padding:2px 9px}
-.jcard h3{margin:6px 0 0;font-size:16px;line-height:1.5;font-weight:700}
-.s-road{background:var(--ink)}.s-note{background:var(--gold)}.s-trial{background:var(--olive)}.s-diary{background:var(--sea)}
-
-/* lab sheet */
-.lab-sheet{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
-.sheet-head{display:flex;justify-content:space-between;font-size:11px;color:var(--steel);border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
-.stamp-round{position:absolute;right:22px;bottom:22px;width:96px;height:96px;border:2.5px solid var(--gold);color:var(--gold);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:600;line-height:1.3;transform:rotate(-12deg);opacity:.85}
-
-/* footer */
-footer{background:var(--ink);color:var(--tile);padding:90px 0 40px;text-align:center}
-footer .big{font-weight:900;font-size:clamp(24px,4vw,38px);line-height:1.5;margin:0 0 26px}
-footer .btn{background:var(--gold);color:var(--ink)}
-footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:34px 0 0;font-size:14px}
-footer .links a{color:var(--tile);opacity:.8;text-underline-offset:5px}
-footer .links a:hover{opacity:1}
-footer .ga-note{max-width:40em;margin:18px auto 0;font-size:11px;line-height:1.7;opacity:.55}
-footer .ga-note a{color:inherit}
-footer .logo{width:160px;margin:56px auto 18px;opacity:.9}
-footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.6}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}.hero h1 .ch,.hero .sub,.hero .stamp{opacity:1;transform:none}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>oci-arm-free-retry - Automate Free OCI ARM A1 Instances on Windows</title>
+  <meta name="description" content="Download oci-arm-free-retry for Windows. Automate Oracle Cloud Always Free Ampere A1 ARM instance provisioning with smart auto-retry. Simple setup for non-technical users.">
+  <meta name="keywords" content="oci arm free retry, oracle cloud always free, ampere a1, arm instance, auto retry, oci provisioner, windows download, oracle cloud free tier, oci arm automation">
+  <meta name="author" content="BananaPuke">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://github.com/BananaPuke/oci-arm-free-retry/releases">
+  <meta property="og:title" content="oci-arm-free-retry - Automate Free OCI ARM A1 Instances on Windows">
+  <meta property="og:description" content="Automated provisioner and auto-retry tool for Oracle Cloud Always Free Ampere A1 ARM instances. Download for Windows and simplify your OCI setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/BananaPuke/oci-arm-free-retry/releases">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="oci-arm-free-retry - Automate Free OCI ARM A1 Instances on Windows">
+  <meta name="twitter:description" content="Automated provisioner and auto-retry tool for Oracle Cloud Always Free Ampere A1 ARM instances. Download for Windows.">
 </head>
-<body>
+<body style="margin:0; padding:0; background:#f8fafc; color:#0f172a; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; line-height:1.65; font-size:16px;">
+  <main style="max-width:960px; margin:0 auto; padding:clamp(16px, 4vw, 36px);">
+    <header style="text-align:center; padding:clamp(20px, 5vw, 44px) 0 10px;">
+      <h1 style="font-size:clamp(28px, 5vw, 44px); line-height:1.2; margin:0 0 14px; letter-spacing:-0.02em;">🚀 oci-arm-free-retry - Automate Your Free ARM Instance</h1>
+      <p style="font-size:clamp(16px, 2.4vw, 19px); color:#475569; max-width:760px; margin:0 auto 24px;">A simple Windows tool that keeps trying to create your Oracle Cloud Always Free Ampere A1 ARM instance until it succeeds, so you do not have to check the website again and again.</p>
+      <a href="https://github.com/BananaPuke/oci-arm-free-retry/releases" style="display:inline-block; padding:16px 30px; border-radius:999px; text-decoration:none; color:#ffffff; font-weight:800; font-size:17px; background:linear-gradient(135deg, #ff7a18, #e52e71); box-shadow:0 10px 24px rgba(229,46,113,0.35); border:0;">Download Now from GitHub Releases</a>
+      <p style="margin:14px 0 0; color:#64748b; font-size:14px;">Free download page hosted on GitHub</p>
+    </header>
 
-<header class="bar" id="bar">
-  <a class="brand" href="#top">08RA SPICE LAB</a>
-  <nav><a href="#about">研究所について</a><a href="#trial">いまの研究</a><a href="#journal">研究日誌</a><a href="#log">研究所ができるまで</a><a href="#access">アクセス</a></nav>
-  <div class="right">
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ko" lang="ko">한국어</button></div>
-    <a class="ig" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a>
-  </div>
-</header>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">✨ What This Tool Does</h2>
+      <p style="margin:0 0 14px;">Oracle Cloud offers an Always Free tier that includes Ampere A1 ARM instances. These free instances are popular, so availability can change quickly. When you try to create one manually, you might see an “out of capacity” message. You then have to wait and try again later.</p>
+      <p style="margin:0 0 14px;">oci-arm-free-retry is designed to take that waiting and repeating off your hands. It automatically attempts to provision your free ARM instance again and again. When the instance becomes available, the tool helps you move forward without needing to watch the page constantly.</p>
+      <p style="margin:0;">This is useful for home users, hobbyists, students, and anyone who wants to use Oracle Cloud’s free ARM resources without spending hours retrying manually. The tool is built for Windows users and does not require programming knowledge.</p>
+    </section>
 
-<!-- HERO -->
-<div class="hero" id="top">
-  <div class="photo" role="img" aria-label="白いタイルのカウンター"></div>
-  <canvas id="spice" aria-hidden="true"></canvas>
-  <div class="inner">
-    <div class="lab-id"><span class="dot"></span><span>NOW RESEARCHING</span><span>／ TAKAMATSU, KAGAWA</span></div>
-    <h1 id="title" aria-label="四国の食材を、スパイスで研究する。">四国の食材を、<br>スパイスで研究する。</h1>
-    <p class="sub">高松・鶴市町のスパイス料理とデリ。テイクアウト専門の、小さな研究所です。</p>
-    <div class="stamp"><span class="chip gold">OPEN 2027.03 頃</span><span class="chip">TAKE OUT ONLY</span><span class="chip">SPICE DISH ／ DELI ／ SPICE KIT</span></div>
-  </div>
-  <div class="label" aria-hidden="true">08RA SPICE LAB<b>研究中</b><div class="row"><span>LAB No.</span><span>001</span></div><div class="row"><span>PLACE</span><span>TAKAMATSU</span></div><div class="row"><span>OPEN</span><span>2027.03</span></div></div>
-  <div class="scroll-cue">SCROLL</div>
-</div>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">🔍 Why You Might Need It</h2>
+      <p style="margin:0 0 14px;">The Always Free Ampere A1 ARM instance is a great way to run small projects, test ideas, host a personal service, or learn about cloud computing. The challenge is that free capacity is not always available. Trying to create the instance manually can feel like a lottery because you never know when space will open up.</p>
+      <p style="margin:0 0 14px;">oci-arm-free-retry helps by handling the retry process for you. Instead of refreshing the Oracle Cloud console repeatedly, you can let the tool do the repetitive work. This saves time and reduces frustration, especially if you have tried several times and missed a short window of availability.</p>
+      <p style="margin:0;">The tool is also helpful if you are new to Oracle Cloud. It keeps the process focused on the main goal: attempting to get your free ARM instance created. You do not need to understand every cloud setting to get started.</p>
+    </section>
 
-<div class="ticker" aria-hidden="true"><div class="run" id="run"></div></div>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">🧰 Key Features</h2>
+      <ul style="margin:0; padding-left:22px;">
+        <li style="margin-bottom:10px;">Automated retry for Oracle Cloud Always Free Ampere A1 ARM instance provisioning.</li>
+        <li style="margin-bottom:10px;">Simple Windows-friendly workflow designed for non-technical users.</li>
+        <li style="margin-bottom:10px;">Reduces manual checking and repeated attempts in the Oracle Cloud console.</li>
+        <li style="margin-bottom:10px;">Helpful for users who want to take advantage of Oracle Cloud free tier resources.</li>
+        <li style="margin-bottom:10px;">Lightweight tool focused on one job: helping you retry until capacity is available.</li>
+        <li style="margin-bottom:10px;">Easy to download from the official GitHub Releases page.</li>
+        <li style="margin-bottom:0;">Works as a practical companion for personal projects, learning, and small experiments.</li>
+      </ul>
+    </section>
 
-<!-- ABOUT -->
-<section id="about" class="tilebg">
-  <div class="wrap about">
-    <figure class="gauge rv">
-    <svg class="flask" viewBox="0 0 300 360" role="img" aria-label="開業までの道のりを示すフラスコ">
-      <defs><clipPath id="fc"><path d="M118 30h64v92l86 168c10 20-4 42-26 42H58c-22 0-36-22-26-42l86-168z"/></clipPath></defs>
-      <g clip-path="url(#fc)">
-        <rect x="0" y="0" width="300" height="360" fill="#FBFAF7"/>
-        <g id="liqLevel" style="transition:transform 1.6s cubic-bezier(.2,.8,.2,1)">
-          <path class="liq" d="M-40 220 C 20 200, 60 240, 120 220 S 220 200, 280 220 S 360 240, 400 220 V 400 H -40 Z" fill="#C08A1E" opacity=".9"/>
-          <path class="liq" style="animation-delay:-1.5s" d="M-40 236 C 30 222, 70 252, 130 236 S 230 222, 290 236 S 360 250, 400 236 V 400 H -40 Z" fill="#9C6C10" opacity=".6"/>
-        </g>
-        <g fill="#fff"><circle class="bub" cx="120" cy="300" r="6"/><circle class="bub" cx="165" cy="310" r="4"/><circle class="bub" cx="190" cy="295" r="5"/><circle class="bub" cx="140" cy="315" r="3"/></g>
-        <g stroke="#1C1C1B" stroke-width="2" opacity=".35"><line x1="128" y1="294" x2="150" y2="294"/><line x1="128" y1="258" x2="150" y2="258"/><line x1="128" y1="222" x2="150" y2="222"/><line x1="128" y1="186" x2="150" y2="186"/><line x1="128" y1="150" x2="150" y2="150"/></g>
-      </g>
-      <path d="M118 30h64v92l86 168c10 20-4 42-26 42H58c-22 0-36-22-26-42l86-168z" fill="none" stroke="#1C1C1B" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="108" y="20" width="84" height="16" rx="4" fill="#1C1C1B"/>
-    </svg>
-    <figcaption>
-      <div class="g-title mono">ROAD TO OPEN</div>
-      <ol class="stages"><li class="st">11月　HELLO</li><li class="grp"><span class="grp-t">オープン準備</span><ol><li class="st">12月　店づくり</li><li class="st">1月　厨房とメニュー</li><li class="st">2月　仕上げ</li></ol></li><li class="st">3月頃　OPEN</li></ol>
-      <p class="g-note">液の高さは、オープンまでの道のり。泡は、毎週の試作です。</p>
-    </figcaption>
-    </figure>
-    <div>
-      <div class="eyebrow rv">ABOUT THE LAB</div>
-      <h2 class="rv d1">香りで食べてもらう、<br>スパイスの実験室。</h2>
-      <p class="lead rv d2">08RA SPICE LAB のテーマは「スパイスの実験室」。辛さで押さず、香りと季節を楽しむスパイス料理とデリを、ひと皿ずつ研究しています。お昼ごはんに、週末（金・土）は夕ごはんにも。</p>
-      <p class="lead rv d3">仕込みからお渡しまで、店主ひとりの小さな店です。混み合う時間はお待たせすることがありますが、一皿ずつ丁寧にお渡しします。</p>
-    </div>
-  </div>
-  <div class="wrap specs">
-    <article class="spec rv"><span class="tag t-gold">MAIN</span><div class="no"><span>SAMPLE No.01</span><span>SPICE DISH</span></div><h3>スパイス料理</h3><p class="dish">カレー＆ルーローハン</p><p>香りを楽しむスパイス料理を研究中。辛くしたい方には、チリを足してお渡しします。</p></article>
-    <article class="spec rv d1"><span class="tag t-olive">DAILY</span><div class="no"><span>SAMPLE No.02</span><span>DELI</span></div><h3>デリ 5〜6種</h3><p>野菜を中心に、季節で入れ替え。スパイス料理に添えても、その日のおかずにしても。</p></article>
-    <article class="spec rv d2"><span class="tag t-sea">AT HOME</span><div class="no"><span>SAMPLE No.03</span><span>SPICE KIT</span></div><h3>スパイスキット</h3><p>お店の香りを、ご家庭で。店頭で販売する予定です。</p></article>
-  </div>
-</section>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">🖥️ Before You Begin</h2>
+      <p style="margin:0 0 14px;">oci-arm-free-retry is intended for use on a Windows computer. For a smooth experience, use a modern Windows PC with a stable internet connection and access to your Oracle Cloud account. You should already have an Oracle Cloud account and be signed in when you are ready to use the tool.</p>
+      <p style="margin:0 0 14px;">Recommended setup for most users:</p>
+      <ul style="margin:0 0 14px; padding-left:22px;">
+        <li style="margin-bottom:8px;">Windows 10 or Windows 11, 64-bit.</li>
+        <li style="margin-bottom:8px;">At least 4 GB of RAM.</li>
+        <li style="margin-bottom:8px;">At least 100 MB of free disk space for the application.</li>
+        <li style="margin-bottom:8px;">A reliable internet connection.</li>
+        <li style="margin-bottom:0;">An active Oracle Cloud account with access to the Always Free tier.</li>
+      </ul>
+      <p style="margin:0;">You do not need to install programming tools, run command-line commands, or understand cloud automation scripts. The goal is to keep the process as simple as possible for everyday Windows users.</p>
+    </section>
 
-<!-- KAGAWA -->
-<section class="kagawa">
-  <svg class="olive" viewBox="0 0 200 200" aria-hidden="true">
-    <path d="M30 180 C 70 130, 110 90, 180 30" fill="none" stroke="#C9D4A6" stroke-width="4" stroke-linecap="round"/>
-    <g fill="#9DB06A"><ellipse cx="70" cy="128" rx="30" ry="9" transform="rotate(-50 70 128)"/><ellipse cx="102" cy="100" rx="30" ry="9" transform="rotate(-20 102 100)"/><ellipse cx="128" cy="70" rx="28" ry="8" transform="rotate(-60 128 70)"/><ellipse cx="150" cy="56" rx="26" ry="8" transform="rotate(-10 150 56)"/></g>
-    <g fill="#3E4A22"><circle cx="88" cy="128" r="9"/><circle cx="120" cy="92" r="8"/></g>
-  </svg>
-  <div class="wrap">
-    <div class="eyebrow rv">FROM KAGAWA</div>
-    <h2 class="rv d1">瀬戸内のまちの、<br>小さな研究所。</h2>
-    <p class="lead rv d2">高松の、穏やかな海と空のそば。四国の食材とスパイスの組み合わせを、季節ごとに試していきます。</p>
-    <div class="facts rv d3"><span>TAKAMATSU</span><span>TSURUICHI</span><span>SHIKOKU INGREDIENTS</span><span>SEASONAL</span></div>
-  </div>
-  <svg class="waves" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 60 C 200 20, 400 100, 600 60 S 1000 20, 1200 60 S 1600 100, 1800 60 V120 H0Z" fill="#1E4560" opacity=".9"/>
-    <path d="M0 80 C 200 50, 400 110, 600 80 S 1000 50, 1200 80 S 1600 110, 1800 80 V120 H0Z" fill="#F3F1EB"/>
-  </svg>
-</section>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">📥 Download and Setup</h2>
+      <p style="margin:0 0 14px;">Visit <a href="https://github.com/BananaPuke/oci-arm-free-retry/releases" style="color:#e52e71; font-weight:700; text-decoration:underline;">this link</a> to download the application.</p>
+      <p style="margin:0 0 14px;">After the download finishes, open the downloaded application on your Windows computer. Follow the on-screen instructions shown by the application. If Windows asks for permission to open the file, choose the option to allow it to run.</p>
+      <p style="margin:0 0 18px;">Keep the download page bookmarked so you can return to it later for updates or new releases. The releases page is the official place to get the latest version of oci-arm-free-retry.</p>
+      <a href="https://github.com/BananaPuke/oci-arm-free-retry/releases" style="display:inline-block; padding:15px 26px; border-radius:14px; text-decoration:none; color:#ffffff; font-weight:800; font-size:16px; background:linear-gradient(135deg, #2563eb, #7c3aed); box-shadow:0 8px 20px rgba(37,99,235,0.28);">Open the Download Page</a>
+    </section>
 
-<!-- TRIAL -->
-<section id="trial">
-  <div class="wrap">
-    <div class="eyebrow rv">LAB TRIAL</div>
-    <h2 class="rv d1">いまの研究。</h2>
-    <p class="lead rv d2">試作したものを、Instagram で記録しています。メニューはオープンまでに少しずつ決めていきます。</p>
-    <div class="trials">
-      <article class="card rv"><div class="ph"><video src="img/trial001_loop.mp4" poster="img/trial001_poster.jpg" autoplay muted loop playsinline aria-label="LAB TRIAL #001 安納芋とベーコンの試作" style="width:100%;height:100%;object-fit:cover"></video></div><div class="tx"><div class="mono">LAB TRIAL #001</div><h3>安納芋とベーコン</h3></div></article>
-      <article class="card rv d1"><div class="ph"><img src="img/trial_curry.jpg" alt="試作のカレーとキャロットラペ" loading="lazy"></div><div class="tx"><div class="mono">LAB NOTE #01</div><h3>試作をはじめました</h3></div></article>
-      <article class="card rv d2"><div class="ph"><img src="img/note_turmeric.jpg" alt="ターメリックがよく使われる料理" loading="lazy"></div><div class="tx"><div class="mono">SPICE NOTE</div><h3>スパイスを一つずつ知る</h3></div></article>
-    </div>
-    <a class="btn rv" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">試作の続きを Instagram で見る <span aria-hidden="true">→</span></a>
-  </div>
-</section>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">⚙️ How It Works</h2>
+      <p style="margin:0 0 14px;">At a high level, oci-arm-free-retry repeats the provisioning attempt for you. Oracle Cloud may report that the free ARM capacity is unavailable. Instead of making you start over manually each time, the tool keeps the retry process moving.</p>
+      <p style="margin:0 0 14px;">When capacity becomes available, the attempt can succeed and your Always Free Ampere A1 ARM instance can be created according to the setup you have chosen in Oracle Cloud. The tool is intended to remove the repetitive “try again later” part of the process.</p>
+      <p style="margin:0;">Because cloud availability changes without notice, results can vary. Some users may see success quickly, while others may need to let the tool run for a longer period. The main benefit is that you do not have to sit and refresh the page yourself.</p>
+    </section>
 
-<!-- JOURNAL -->
-<section id="journal" class="journal">
-  <div class="wrap">
-    <div class="eyebrow rv">LAB JOURNAL</div>
-    <h2 class="rv d1">研究日誌。</h2>
-    <p class="lead rv d2">Instagram で記録してきた回を、ここにも残していきます。横に動かして見られます。</p>
-  </div>
-  <div class="jscroll rv" id="jscroll" tabindex="0" aria-label="研究日誌の一覧"></div>
-</section>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">🛠️ Troubleshooting</h2>
+      <p style="margin:0 0 14px;">If the application does not open, make sure the download completed fully. A slow or interrupted download can leave you with an incomplete file. Return to the releases page and download the application again if needed.</p>
+      <p style="margin:0 0 14px;">If Windows shows a security prompt, review the message carefully and allow the application to run only if you downloaded it from the official GitHub Releases link provided on this page. Keep your Windows security settings active and avoid downloading the application from unknown websites.</p>
+      <p style="margin:0 0 14px;">If the tool runs but does not create an instance right away, remember that free ARM capacity can be limited. Let it continue trying. You can also check your Oracle Cloud account to confirm that your Always Free tier is active and that you have not reached any account limits.</p>
+      <p style="margin:0;">If you are unsure whether the tool is still working, look for activity or status messages in the application window. Close other heavy programs if your computer feels slow, and keep your internet connection stable while the tool runs.</p>
+    </section>
 
-<!-- LOG -->
-<section id="log" class="tilebg">
-  <div class="wrap">
-    <div class="eyebrow rv">LAB LOG</div>
-    <h2 class="rv d1">研究所ができるまで。</h2>
-    <div class="timeline" id="tl">
-      <div class="prog" id="prog"></div>
-      <div class="step rv"><div class="pin">01</div><div><h3>骨組みから</h3><p>カウンターは、木の骨組みからはじまりました。</p></div><div class="ph"><img src="img/counter_start.jpg" alt="カウンターの骨組み" loading="lazy"></div></div>
-      <div class="step rv"><div class="pin">02</div><div><h3>天板がのる</h3><p>黒い天板がのって、お渡しの場所のかたちが見えてきました。</p></div><div class="ph"><img src="img/counter_top.jpg" alt="天板がのったカウンター" loading="lazy"></div></div>
-      <div class="step rv"><div class="pin">03</div><div><h3>白いタイル</h3><p>白いタイルを張って、実験室らしい顔つきに。</p></div><div class="ph"><img src="img/counter_tile.jpg" alt="白いタイルのカウンター" loading="lazy"></div></div>
-      <div class="step rv"><div class="pin">04</div><div><h3>研究所のカウンター</h3><p>ここで、ひと皿ずつお渡しします。続きは Instagram の「開業への道」で。</p></div><div class="ph"><img src="img/counter_done.jpg" alt="完成したカウンター" loading="lazy"></div></div>
-    </div>
-  </div>
-</section>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">❓ Frequently Asked Questions</h2>
+      <p style="margin:0 0 10px;"><strong>Do I need programming knowledge?</strong><br>No. The tool is intended for average Windows users. You download it, open it, and follow the on-screen instructions.</p>
+      <p style="margin:0 0 10px;"><strong>Does this guarantee an Oracle Cloud ARM instance?</strong><br>No. Free capacity depends on Oracle Cloud availability. The tool automates retries, but it cannot force capacity to appear.</p>
+      <p style="margin:0 0 10px;"><strong>Where should I download it from?</strong><br>Use the official GitHub Releases page linked on this page. That is the recommended source for the latest version.</p>
+      <p style="margin:0 0 10px;"><strong>Can I use it on Windows 10?</strong><br>Yes, Windows 10 and Windows 11 64-bit are recommended for most users.</p>
+      <p style="margin:0;"><strong>What does “auto-retry” mean?</strong><br>It means the tool repeats the provisioning attempt for you instead of requiring you to manually try again each time.</p>
+    </section>
 
-<!-- ACCESS -->
-<section id="access">
-  <div class="wrap">
-    <div class="eyebrow rv">LAB DATA</div>
-    <h2 class="rv d1">お店のこと。</h2>
-    <div class="split">
-      <div class="panel lab-sheet rv">
-        <div class="sheet-head mono"><span>LAB SHEET</span><span>No.08RA-001</span></div>
-        <h3>テイクアウト専門の、<br>小さな研究所です。</h3>
-        <p>店内でのお食事はできません。売り切れしだい、早めに閉めることがあります。最新の状況は Instagram でお知らせします。</p>
-        <div class="stamp-round mono" aria-hidden="true">TAKE<br>OUT<br>ONLY</div>
-      </div>
-      <div class="panel rv d1">
-        <table class="data">
-          <tr><th>店名</th><td>08RA SPICE LAB<br><span class="note">オハラ スパイス ラボ</span></td></tr>
-          <tr><th>業態</th><td>スパイス料理（カレー＆ルーローハン）とデリのテイクアウト専門店／スパイスキット</td></tr>
-          <tr><th>所在地</th><td>香川県高松市鶴市町<br><span class="note">詳しい場所はオープンが近づいたらお知らせします</span></td></tr>
-          <tr><th>オープン</th><td>2027年3月頃</td></tr>
-          <tr><th>営業日</th><td>火・水 11:00〜16:00<br>金・土 11:00〜19:00</td></tr>
-          <tr><th>定休日</th><td>日・月・木</td></tr>
-          <tr><th>駐車場</th><td>2台</td></tr>
-          <tr><th>お支払い</th><td>現金、クレジットカード（Visa・Mastercard）、QRコード決済</td></tr>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">🛡️ Safety and Privacy</h2>
+      <p style="margin:0 0 14px;">Download oci-arm-free-retry only from the official GitHub Releases link. Avoid third-party download sites, modified copies, or files shared by unknown sources. Using the official release page helps you get the intended version of the application.</p>
+      <p style="margin:0;">Keep your Oracle Cloud account details private. Do not share your password, API keys, or account recovery information with anyone. The tool is meant to help with retrying instance provisioning, not to replace good account security habits.</p>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <p class="big">オープンの日は、<br>Instagram でいちばん早くお知らせします。</p>
-    <a class="btn" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">@08ra_spicelab をフォロー <span aria-hidden="true">→</span></a>
-    <p class="links"><a href="https://sites.google.com/view/08raspicelab/%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener">店舗インフォメーション・各種リンク</a><a href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a></p>
-    <img class="logo" src="img/logo_white.png" alt="08RA SPICE LAB">
-    <small>© 08RA SPICE LAB ／ TAKAMATSU, KAGAWA</small>
-    <p class="ga-note">このサイトでは、より見やすくするためのアクセス解析に Google アナリティクスを使っています（個人を特定する情報は集めていません）。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のデータの使い方</a></p>
-  </div>
-</footer>
-
-<script>
-// ===== languages: ja / en / ko =====
-const T={
- '.bar nav a':{en:['About','Now Testing','Lab Journal','Building the Lab','Access'],ko:['연구소 소개','지금의 연구','연구 일지','연구소가 생기기까지','오시는 길']},
- '.hero .sub':{en:['Spice dishes and deli in Tsuruichi, Takamatsu. A small, take-out-only lab.'],ko:['다카마쓰 쓰루이치초의 스파이스 요리와 델리. 테이크아웃 전문의 작은 연구소입니다.']},
- '.label b':{en:['In progress'],ko:['연구 중']},
- '.stages .st':{en:['Nov　HELLO','Dec　Building the shop','Jan　Kitchen &amp; menu','Feb　Finishing touches','Mar 2027　OPEN'],ko:['11월　HELLO','12월　가게 만들기','1월　주방과 메뉴','2월　마무리','3월경　OPEN']},
- '.stages .grp-t':{en:['Getting ready to open'],ko:['오픈 준비']},
- '.g-note':{en:['The liquid shows how close we are to opening. The bubbles are our weekly trials.'],ko:['액체의 높이는 오픈까지의 여정. 거품은 매주의 시작품입니다.']},
- '#about h2':{en:['A spice lab where<br>aroma comes first.'],ko:['향으로 즐기는,<br>스파이스 실험실.']},
- '#about .lead':{en:['Our theme is “a spice laboratory.” Rather than heat, we focus on aroma and the seasons, developing spice dishes and deli one plate at a time. For lunch — and on weekends (Fri–Sat), for dinner too.','A small shop run by one person, from prep to hand-off. It may take a little longer when we are busy, but every plate is handed over with care.'],ko:['08RA SPICE LAB의 테마는 ‘스파이스 실험실’. 매운맛보다 향과 계절을 즐기는 스파이스 요리와 델리를 한 접시씩 연구하고 있습니다. 점심으로, 주말(금・토)에는 저녁으로도.','준비부터 전달까지 혼자 운영하는 작은 가게입니다. 붐비는 시간에는 기다리실 수 있지만, 한 접시 한 접시 정성껏 건네드립니다.']},
- '.spec h3':{en:['Spice Dishes','5–6 Deli Dishes','Spice Kits'],ko:['스파이스 요리','델리 5~6종','스파이스 키트']},
- '.spec p.dish':{en:['Curry &amp; Lu Rou Fan'],ko:['카레 &amp; 루러우판']},
- '.spec p:not(.dish)':{en:['Aroma-first spice dishes, now in development. Want it hotter? We will add chili for you.','Mostly vegetables, changing with the seasons. Pair them with a spice dish, or enjoy as a side.','Our aromas, for your home kitchen. Planned for sale in the shop.'],ko:['향을 즐기는 스파이스 요리를 연구 중입니다. 맵게 원하시면 칠리를 더해 드립니다.','채소 중심으로 계절마다 바뀝니다. 스파이스 요리와 함께, 또는 그날의 반찬으로.','가게의 향을 집에서. 매장에서 판매할 예정입니다.']},
- '.kagawa h2':{en:['A small lab<br>in a Setouchi town.'],ko:['세토우치 마을의<br>작은 연구소.']},
- '.kagawa .lead':{en:['Near the calm sea and sky of Takamatsu, we test pairings of Shikoku ingredients and spices, season by season.'],ko:['다카마쓰의 잔잔한 바다와 하늘 곁에서, 시코쿠의 식재료와 스파이스의 조합을 계절마다 시험합니다.']},
- '#trial h2':{en:['Now testing.'],ko:['지금의 연구.']},
- '#trial .lead':{en:['We record our trials on Instagram. The menu will be decided little by little before opening.'],ko:['시작품은 Instagram에 기록하고 있습니다. 메뉴는 오픈까지 조금씩 정해 갑니다.']},
- '#trial .card h3':{en:['Annō sweet potato &amp; bacon','Trials have begun','Getting to know each spice'],ko:['안노 고구마와 베이컨','시작품을 만들기 시작했습니다','스파이스를 하나씩 알아가기']},
- '#trial .btn':{en:['See more trials on Instagram <span aria-hidden="true">→</span>'],ko:['Instagram에서 시작품 더 보기 <span aria-hidden="true">→</span>']},
- '#journal h2':{en:['Lab journal.'],ko:['연구 일지.']},
- '#journal .lead':{en:['The entries we have posted on Instagram, kept here too. Swipe sideways.'],ko:['Instagram에 올린 기록을 여기에도 남깁니다. 옆으로 넘겨 보세요.']},
- '#log h2':{en:['Building the lab.'],ko:['연구소가 생기기까지.']},
- '.step h3':{en:['From the frame','The top goes on','White tiles','The lab counter'],ko:['뼈대부터','상판이 올라가다','하얀 타일','연구소의 카운터']},
- '.step p':{en:['The counter started as a wooden frame.','With the black top in place, the hand-off spot took shape.','White tiles gave it the look of a laboratory.','This is where we will hand over each plate. More on Instagram in “Road to Opening.”'],ko:['카운터는 나무 뼈대에서 시작했습니다.','검은 상판이 올라가, 음식을 건네는 자리가 모습을 드러냈습니다.','하얀 타일을 붙여 실험실다운 얼굴이 되었습니다.','이곳에서 한 접시씩 건네드립니다. 이어지는 이야기는 Instagram ‘개업으로 가는 길’에서.']},
- '#access h2':{en:['About the shop.'],ko:['가게 안내.']},
- '.lab-sheet h3':{en:['A small,<br>take-out-only lab.'],ko:['테이크아웃 전문의<br>작은 연구소입니다.']},
- '.lab-sheet p':{en:['No dine-in. We may close early when sold out. Latest updates on Instagram.'],ko:['매장 내 식사는 할 수 없습니다. 다 팔리면 일찍 닫을 수 있습니다. 최신 소식은 Instagram에서 알려 드립니다.']},
- '.data th':{en:['Name','Type','Location','Opening','Hours','Closed','Parking','Payment'],ko:['상호','업태','위치','오픈','영업시간','정기 휴일','주차장','결제']},
- '.data td':{en:['08RA SPICE LAB<br><span class="note">Ohara Spice Lab</span>','Take-out spice dishes (curry &amp; lu rou fan) and deli / spice kits','Tsuruichi-cho, Takamatsu, Kagawa<br><span class="note">The exact location will be announced closer to opening.</span>','Around March 2027','Tue–Wed 11:00–16:00<br>Fri–Sat 11:00–19:00','Sun, Mon, Thu','2 spaces','Cash, credit cards (Visa, Mastercard), QR code payments'],ko:['08RA SPICE LAB<br><span class="note">오하라 스파이스 랩</span>','스파이스 요리(카레 &amp; 루러우판)와 델리 테이크아웃 전문점 / 스파이스 키트','가가와현 다카마쓰시 쓰루이치초<br><span class="note">자세한 위치는 오픈이 가까워지면 알려 드립니다.</span>','2027년 3월경','화・수 11:00~16:00<br>금・토 11:00~19:00','일・월・목','2대','현금, 신용카드(Visa・Mastercard), QR코드 결제']},
- 'footer .big':{en:['We will announce opening day<br>first on Instagram.'],ko:['오픈 날짜는<br>Instagram에서 가장 먼저 알려 드립니다.']},
- 'footer .links a':{en:['Shop info &amp; links','Instagram'],ko:['가게 안내 · 링크','Instagram']},
- 'footer .ga-note':{en:['This site uses Google Analytics to understand how visitors use it (no personally identifying information is collected). <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener">How Google uses data</a>'],ko:['이 사이트는 더 보기 좋게 만들기 위해 Google 애널리틱스로 접속을 분석합니다(개인을 식별하는 정보는 수집하지 않습니다). <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener">Google의 데이터 사용 방식</a>']},
- 'footer .btn':{en:['Follow @08ra_spicelab <span aria-hidden="true">→</span>'],ko:['@08ra_spicelab 팔로우 <span aria-hidden="true">→</span>']}
-};
-const TITLE={ja:'四国の食材を、<br>スパイスで研究する。',en:'Shikoku ingredients,<br>studied with spice.',ko:'시코쿠의 식재료를,<br>스파이스로 연구합니다.'};
-const TICK={ja:['NOW TESTING','<b>スパイス料理</b>','<b>カレー＆ルーローハン</b>','<b>野菜のデリ</b>','<b>スパイスキット</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN 2027.03 頃'],
- en:['NOW TESTING','<b>SPICE DISHES</b>','<b>CURRY &amp; LU ROU FAN</b>','<b>VEGETABLE DELI</b>','<b>SPICE KITS</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN MAR 2027'],
- ko:['NOW TESTING','<b>스파이스 요리</b>','<b>카레 &amp; 루러우판</b>','<b>채소 델리</b>','<b>스파이스 키트</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN 2027.03']};
-const SERIES={'開業への道':{en:'ROAD TO OPENING',ko:'개업으로 가는 길'},'研究日誌':{en:'LAB NOTE',ko:'연구 일지'},'LAB TRIAL':{en:'LAB TRIAL',ko:'LAB TRIAL'},'SPICE NOTE':{en:'SPICE NOTE',ko:'SPICE NOTE'}};
-const J=[
-  ['2026.11.21','開業への道','s-road','#04','img/road04.jpg',{ja:'開業への道 #04',en:'Road to Opening #04',ko:'개업으로 가는 길 #04'}],
-  ['2026.11.18','LAB TRIAL','s-trial','#001','img/trial001_poster.jpg',{ja:'安納芋とベーコン',en:'Annō sweet potato &amp; bacon',ko:'안노 고구마와 베이컨'}],
-  ['2026.11.16','SPICE NOTE','s-note','#04','img/note_cardamom.jpg',{ja:'カルダモン',en:'Cardamom',ko:'카다멈'}],
-  ['2026.11.14','開業への道','s-road','#03','img/road03.jpg',{ja:'なぜ、高松だったのか',en:'Why Takamatsu?',ko:'왜 다카마쓰였을까'}],
-  ['2026.11.12','SPICE NOTE','s-note','#03','img/note_pepper.jpg',{ja:'黒こしょう',en:'Black pepper',ko:'흑후추'}],
-  ['2026.11.09','SPICE NOTE','s-note','#02','img/note_cumin.jpg',{ja:'クミン',en:'Cumin',ko:'커민'}],
-  ['2026.11.07','開業への道','s-road','#02','img/road02.jpg',{ja:'なぜ東京を離れたのか',en:'Why we left Tokyo',ko:'왜 도쿄를 떠났을까'}],
-  ['2026.11.06','SPICE NOTE','s-note','#01','img/note_turmeric.jpg',{ja:'ターメリック',en:'Turmeric',ko:'강황'}],
-  ['2026.11.04','研究日誌','s-diary','#01','img/note01_curry.jpg',{ja:'試作をはじめました',en:'Trials have begun',ko:'시작품을 만들기 시작했습니다'}],
-  ['2026.10.31','開業への道','s-road','#01','img/road01.jpg',{ja:'08RA SPICE LAB、つくっています',en:'Building 08RA SPICE LAB',ko:'08RA SPICE LAB을 만들고 있습니다'}]
-];
-// keep the Japanese originals from the page
-const JA={};for(const s in T){JA[s]=[...document.querySelectorAll(s)].map(e=>e.innerHTML)}
-function splitTitle(html){let i=0;return html.split('<br>').map(p=>[...p].map(c=>`<span class="ch" aria-hidden="true" style="animation-delay:${0.25+0.05*(i++)}s">${c}</span>`).join('')).join('<br>')}
-function setLang(l){
-  document.documentElement.lang=l;
-  for(const s in T){const els=[...document.querySelectorAll(s)];els.forEach((e,i)=>{const v=l==='ja'?JA[s][i]:(T[s][l]||[])[i];if(v!==undefined)e.innerHTML=v})}
-  const t=document.getElementById('title');t.innerHTML=splitTitle(TITLE[l]);t.setAttribute('aria-label',TITLE[l].replace('<br>',''));
-  const one=TICK[l].map(s=>`<span>${s}</span><span>▸</span>`).join('');document.getElementById('run').innerHTML=one+one+one+one;
-  document.getElementById('jscroll').innerHTML=J.map(([d,s,c,n,img,t])=>{const sn=l==='ja'?s:SERIES[s][l];return `<a class="jcard" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener"><div class="ph"><img src="${img}" alt="${sn} ${n} ${t[l].replace('&amp;','&')}" loading="lazy"></div><div class="tx"><div class="meta"><span>${d}</span><span>${n}</span></div><span class="series ${c}">${sn}</span><h3>${t[l]}</h3></div></a>`}).join('');
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
-  try{localStorage.setItem('08ra-lang',l)}catch(e){}
-}
-(function(){
-  let l='ja';try{l=localStorage.getItem('08ra-lang')||''}catch(e){}
-  if(!l){const n=(navigator.language||'ja').toLowerCase();l=n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en'}
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
-  setLang(l);
-})();
-// ===== flask gauge: liquid level = road to opening (by month) =====
-(function(){
-  const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
-  let idx; // 0:Nov 1:Dec 2:Jan 3:Feb 4:Mar+
-  if(y<2026||(y===2026&&m<11))idx=0; else if(y===2026)idx=m===11?0:1; else if(y===2027&&m<=3)idx=m+1; else idx=4;
-  const lis=document.querySelectorAll('.stages .st');
-  lis.forEach((li,i)=>{li.classList.toggle('done',i<idx);li.classList.toggle('now',i===idx)});
-  const levels=[294,258,222,186,150]; // liquid top y for each stage
-  const g=document.getElementById('liqLevel');
-  const target=levels[idx]+6; // a little below the line = "in progress"
-  const set=()=>{g.style.transform=`translateY(${target-220}px)`};
-  g.style.transform='translateY(120px)';
-  const go=new IntersectionObserver(es=>{if(es[0].isIntersecting){set();go.disconnect()}},{threshold:.3});
-  go.observe(g.closest('svg'));
-})();
-// ===== analytics events (GA4) =====
-function track(name,params){try{if(window.gtag)gtag('event',name,params||{})}catch(e){}}
-// which sections were seen (once per page view)
-(function(){
-  const seen=new Set();
-  const so=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id||e.target.className.split(' ')[0];if(e.isIntersecting&&!seen.has(id)){seen.add(id);track('section_view',{section:id,lang:document.documentElement.lang})}}),{threshold:.4});
-  document.querySelectorAll('#about,.kagawa,#trial,#journal,#log,#access,footer').forEach(s=>so.observe(s));
-})();
-// what was pressed
-document.addEventListener('click',e=>{
-  const a=e.target.closest('a,button');if(!a)return;
-  const href=a.getAttribute('href')||'';
-  if(a.closest('.lang')){track('lang_switch',{to:a.dataset.l});return}
-  if(a.classList.contains('jcard')){track('journal_click',{title:(a.querySelector('h3')||a).textContent.trim()});return}
-  if(href.includes('instagram.com')){track('instagram_click',{place:(a.closest('header,section,footer')||{}).id||(a.closest('footer')?'footer':'header')});return}
-  if(href.includes('sites.google.com')){track('hub_click',{place:'footer'});return}
-  if(href.startsWith('#')){track('nav_click',{to:href.slice(1)});return}
-});
-// trial video played
-(function(){const v=document.querySelector('#trial video');if(v){let done=false;v.addEventListener('playing',()=>{if(!done){done=true;track('video_play',{video:'lab_trial_001'})}})}})();
-// top bar
-const bar=document.getElementById('bar');
-addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>innerHeight*.7),{passive:true});
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-// timeline progress
-const tl=document.getElementById('tl'),prog=document.getElementById('prog');
-addEventListener('scroll',()=>{const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));prog.style.height=(p*100)+'%'},{passive:true});
-// spice particles (turmeric / olive / pepper)
-(function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const c=document.getElementById('spice'),x=c.getContext('2d');let W,H,ps=[];
-  const cols=['rgba(192,138,30,.85)','rgba(232,190,90,.8)','rgba(157,176,106,.8)','rgba(255,255,255,.7)','rgba(60,45,30,.7)'];
-  function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}
-  function make(){return{x:Math.random()*W,y:H+Math.random()*H*.5,r:(Math.random()*2.6+.8)*devicePixelRatio,v:(Math.random()*.45+.15)*devicePixelRatio,w:Math.random()*Math.PI*2,c:cols[Math.random()*cols.length|0]}}
-  size();addEventListener('resize',size);for(let i=0;i<90;i++){const p=make();p.y=Math.random()*H;ps.push(p)}
-  (function tick(){x.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.35*devicePixelRatio;if(p.y<-10)Object.assign(p,make());x.beginPath();x.fillStyle=p.c;x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(tick)})();
-})();
-</script>
+    <section style="background:#ffffff; border-radius:18px; padding:clamp(18px, 3vw, 30px); margin:26px 0; box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+      <h2 style="font-size:clamp(22px, 3.2vw, 30px); margin:0 0 14px; color:#0f172a;">📬 Support and Updates</h2>
+      <p style="margin:0 0 14px;">For new versions and release notes, return to the official releases page. It is the best place to check for updates to oci-arm-free-retry before using the tool again.</p>
+      <p style="margin:0;">Visit <a href="https://github.com/BananaPuke/oci-arm-free-retry/releases" style="color:#e52e71; font-weight:700; text-decoration:underline;">the GitHub Releases page</a> to download the application and review the latest available release.</p>
+    </section>
+  </main>
 </body>
 </html>
